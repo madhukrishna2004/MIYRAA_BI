@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Miyraa BI — Ads</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="shared.css"/>
+</head>
+<body><aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo"><div class="logo-mark"><svg width="20" height="20" viewBox="0 0 28 28" fill="none"><path d="M14 2L26 8V20L14 26L2 20V8L14 2Z" fill="rgba(255,255,255,.95)"/><path d="M9 14L12.5 17.5L19 11" stroke="#7C3AED" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="logo-text">miyraa<em>BI</em></div><div class="logo-tagline">miyraa-59c25</div></div></div>
+  <nav class="sidebar-nav">
+    <div class="nav-section">Overview</div>
+    <a href="dashboard.html" class="nav-item" data-p="dashboard"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Dashboard</a>
+    <div class="nav-section">Platform</div>
+    <a href="users.html" class="nav-item" data-p="users"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>Users</a>
+    <a href="content.html" class="nav-item" data-p="content"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>Content</a>
+    <a href="engagement.html" class="nav-item" data-p="engagement"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Engagement</a>
+    <a href="regions.html" class="nav-item" data-p="regions"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/></svg>Regions</a>
+    <div class="nav-section">Monetisation</div>
+    <a href="revenue.html" class="nav-item" data-p="revenue"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>Revenue</a>
+    <a href="ads.html" class="nav-item active" data-p="ads"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>Ads &amp; Campaigns</a>
+    <a href="wallets.html" class="nav-item" data-p="wallets"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>Wallets</a>
+    <div class="nav-section">Trust &amp; Safety</div>
+    <a href="safety.html" class="nav-item" data-p="safety"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Safety &amp; Moderation</a>
+  </nav>
+  <div class="sidebar-footer"><div class="live-dot"></div><span class="live-label">Live</span><span class="live-project" style="margin-left:auto">miyraa-59c25</span></div>
+</aside><header class="topbar" id="topbar">
+  <div class="topbar-left">
+    <button class="menu-toggle" onclick="toggleSidebar()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+    <div class="topbar-search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="text" placeholder="Search…"/></div>
+  </div>
+  <div class="topbar-right">
+    <div id="rtPills" style="display:flex;align-items:center;gap:6px"></div>
+    
+    <button class="topbar-icon-btn" title="Safety Alerts" onclick="window.location='safety.html'" style="position:relative">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      <span id="alertsBadge" style="display:none;position:absolute;top:4px;right:4px;width:16px;height:16px;border-radius:50%;background:var(--rose);color:#fff;font-size:9px;font-weight:700;align-items:center;justify-content:center;"></span>
+    </button>
+    <button class="topbar-icon-btn" id="refreshBtn" title="Refresh data"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></button>
+    <div class="admin-chip"><div class="admin-avatar" id="adminInitial">A</div><div><div class="admin-name-text" id="adminEmail">Admin</div><div class="admin-role-text">Super Admin</div></div></div>
+    <button onclick="signOut()" style="background:none;border:1px solid var(--border);border-radius:8px;padding:6px 12px;font-size:12px;cursor:pointer;color:var(--text2);font-family:inherit;">Sign out</button>
+  </div>
+</header>
+<main class="main-content fade-in" id="mainContent">
+  <div class="page-header">
+    <h1 class="page-title">Ads</h1>
+    <p class="page-sub">AdCampaign · AdMetric · AdSpendLog — Firestore</p>
+    <div class="page-meta"><span class="tag tag-green">● Live</span><span class="tag tag-blue" id="lastUpdated">Loading…</span></div>
+  </div>
+  <div class="kpi-grid" id="kpis"><div class="kpi-card" style="--kpi-color:var(--primary)"><div class="skel" style="height:32px;border-radius:8px;margin-bottom:8px"></div><div class="skel" style="height:14px;width:60%;border-radius:6px"></div></div><div class="kpi-card" style="--kpi-color:var(--teal)"><div class="skel" style="height:32px;border-radius:8px;margin-bottom:8px"></div><div class="skel" style="height:14px;width:60%;border-radius:6px"></div></div><div class="kpi-card" style="--kpi-color:var(--green)"><div class="skel" style="height:32px;border-radius:8px;margin-bottom:8px"></div><div class="skel" style="height:14px;width:60%;border-radius:6px"></div></div><div class="kpi-card" style="--kpi-color:var(--amber)"><div class="skel" style="height:32px;border-radius:8px;margin-bottom:8px"></div><div class="skel" style="height:14px;width:60%;border-radius:6px"></div></div><div class="kpi-card" style="--kpi-color:var(--rose)"><div class="skel" style="height:32px;border-radius:8px;margin-bottom:8px"></div><div class="skel" style="height:14px;width:60%;border-radius:6px"></div></div><div class="kpi-card" style="--kpi-color:var(--blue)"><div class="skel" style="height:32px;border-radius:8px;margin-bottom:8px"></div><div class="skel" style="height:14px;width:60%;border-radius:6px"></div></div></div>
+
+  <div class="chart-grid col-2">
+    <div class="chart-card"><div class="chart-head"><div><div class="chart-title">Monthly Ad Spend</div><div class="chart-sub">From adSpendLogs</div></div><div style="display:flex;gap:4px"><button onclick="exportData('campaigns','csv')" style="font-size:11px;color:var(--green);background:var(--green-lt);border:none;border-radius:6px;padding:4px 10px;cursor:pointer;font-family:inherit;font-weight:600">↓ CSV</button> <button onclick="exportData('campaigns','excel')" style="font-size:11px;color:var(--primary);background:var(--primary-lt);border:none;border-radius:6px;padding:4px 10px;cursor:pointer;font-family:inherit;font-weight:600">↓ Excel</button></div></div><div class="chart-wrap chart-wrap-lg"><canvas id="spendChart"></canvas></div></div>
+    <div class="chart-card"><div class="chart-head"><div><div class="chart-title">Campaign Status Mix</div></div></div><div class="chart-wrap chart-wrap-lg"><canvas id="statusChart"></canvas></div></div>
+  </div>
+  <div class="table-card">
+    <div class="table-head">
+      <div class="table-head-title">📢 All Campaigns</div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <input type="text" placeholder="Filter…" id="cf" oninput="fc(this.value)" style="border:1px solid var(--border);border-radius:7px;padding:5px 10px;font-size:12px;outline:none;font-family:inherit;background:var(--bg)"/>
+        <button onclick="exportData('campaigns','csv')" style="font-size:11px;color:var(--green);background:var(--green-lt);border:none;border-radius:6px;padding:4px 10px;cursor:pointer;font-family:inherit;font-weight:600">↓ CSV</button> <button onclick="exportData('campaigns','excel')" style="font-size:11px;color:var(--primary);background:var(--primary-lt);border:none;border-radius:6px;padding:4px 10px;cursor:pointer;font-family:inherit;font-weight:600">↓ Excel</button><span id="cnt" style="font-size:12px;color:var(--text3)"></span>
+      </div>
+    </div>
+    <table><thead><tr><th>#</th><th>Title</th><th>Status</th><th>Daily</th><th>Total Budget</th><th>Spent</th><th>Utilisation</th></tr></thead><tbody id="campsBody"></tbody></table>
+  </div>
+</main>
+<script src="firebase-config.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script src="js/app.js"></script>
+<script>
+
+let allC=[], charts={};
+function rc(cs){const el=document.getElementById('campsBody');if(!cs.length){el.innerHTML='<tr><td colspan="7" style="text-align:center;padding:32px;color:var(--text3)">No campaigns in Firestore</td></tr>';return;}el.innerHTML=cs.map((c,i)=>{const u=c.totalBudget>0?Math.round(c.spent/c.totalBudget*100):0;return`<tr><td>${rankNum(i)}</td><td style="font-weight:600;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${c.title}</td><td>${pill(c.status)}</td><td>${fmtC(c.dailyBudget)}</td><td>${fmtC(c.totalBudget)}</td><td style="color:var(--green);font-weight:600">${fmtC(c.spent)}</td><td><div style="display:flex;align-items:center;gap:6px">${progBar(u,'#059669')}<span style="font-size:11px">${u}%</span></div></td></tr>`;}).join('');}
+function fc(v){rc(allC.filter(c=>(c.title||'').toLowerCase().includes(v.toLowerCase())));}
+async function loadAll(){
+  document.getElementById('refreshBtn')?.classList.add('spinning');
+  try{
+    const ads=await apiFetch('/ads/analytics');
+    document.getElementById('kpis').innerHTML=[
+      {label:'Total Campaigns',value:fmt(ads.total_campaigns),icon:'📢',color:'var(--primary)',bg:'var(--primary-lt)',sub:`Active: ${ads.active} · Paused: ${ads.paused}`},
+      {label:'Impressions',value:fmt(ads.total_impressions),icon:'👁️',color:'var(--teal)',bg:'var(--teal-lt)',sub:`Clicks: ${fmt(ads.total_clicks)}`},
+      {label:'CTR',value:ads.ctr+'%',icon:'🎯',color:'var(--amber)',bg:'var(--amber-lt)',sub:`Avg CPC: ${fmtC(ads.avg_cpc)}`},
+      {label:'Total Spent',value:fmtC(ads.total_spent),icon:'💸',color:'var(--green)',bg:'var(--green-lt)',sub:`${ads.budget_utilization}% of budget`},
+      {label:'Conversions',value:fmt(ads.total_conversions),icon:'✅',color:'var(--rose)',bg:'var(--rose-lt)',sub:`ROAS: ${ads.roas}`},
+      {label:'Remaining',value:fmtC(ads.total_budget-ads.total_spent),icon:'🏦',color:'var(--blue)',bg:'var(--blue-lt)',sub:'Unspent budget'},
+    ].map(buildKpiCard).join('');
+    destroyChart(charts,'sp');const ctx=document.getElementById('spendChart').getContext('2d');
+    charts['sp']=new Chart(ctx,{type:'bar',data:{labels:ads.timeline_labels,datasets:[{data:ads.timeline_values,backgroundColor:'#D9770622',borderColor:'#D97706',borderWidth:1.5,borderRadius:4,borderSkipped:false}]},options:{...cdBase(),scales:{x:{grid:{color:'rgba(28,25,23,.05)'}},y:{grid:{color:'rgba(28,25,23,.05)'},ticks:{callback:v=>fmtC(v)}}}}});
+    destroyChart(charts,'st');
+    charts['st']=new Chart(document.getElementById('statusChart'),{type:'doughnut',data:{labels:['Active','Paused','Ended','Draft'],datasets:[{data:[ads.active,ads.paused,ads.ended,Math.max(0,ads.total_campaigns-ads.active-ads.paused-ads.ended)],backgroundColor:['#05966988','#D9770688','#A8A29E88','#2563EB88'],borderColor:['#059669','#D97706','#A8A29E','#2563EB'],borderWidth:2,hoverOffset:8}]},options:{...cdBase(),cutout:'58%',plugins:{legend:{display:true,position:'bottom',labels:{boxWidth:10,padding:8}}}}});
+    allC=ads.campaigns||[];document.getElementById('cnt').textContent=allC.length+' campaigns';rc(allC);
+    document.getElementById('lastUpdated').textContent='Updated '+new Date().toLocaleTimeString();
+  }catch(e){console.error(e);document.getElementById('lastUpdated').textContent='⚠️ '+e.message;}
+  document.getElementById('refreshBtn')?.classList.remove('spinning');
+}
+loadAll();
+</script>
+</body></html>

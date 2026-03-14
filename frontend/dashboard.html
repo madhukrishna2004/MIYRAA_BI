@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Miyraa BI — Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="shared.css"/>
+</head>
+<body><aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo"><div class="logo-mark"><svg width="20" height="20" viewBox="0 0 28 28" fill="none"><path d="M14 2L26 8V20L14 26L2 20V8L14 2Z" fill="rgba(255,255,255,.95)"/><path d="M9 14L12.5 17.5L19 11" stroke="#7C3AED" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="logo-text">miyraa<em>BI</em></div><div class="logo-tagline">miyraa-59c25</div></div></div>
+  <nav class="sidebar-nav">
+    <div class="nav-section">Overview</div>
+    <a href="dashboard.html" class="nav-item active" data-p="dashboard"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Dashboard</a>
+    <div class="nav-section">Platform</div>
+    <a href="users.html" class="nav-item" data-p="users"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>Users</a>
+    <a href="content.html" class="nav-item" data-p="content"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>Content</a>
+    <a href="engagement.html" class="nav-item" data-p="engagement"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Engagement</a>
+    <a href="regions.html" class="nav-item" data-p="regions"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/></svg>Regions</a>
+    <div class="nav-section">Monetisation</div>
+    <a href="revenue.html" class="nav-item" data-p="revenue"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>Revenue</a>
+    <a href="ads.html" class="nav-item" data-p="ads"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>Ads &amp; Campaigns</a>
+    <a href="wallets.html" class="nav-item" data-p="wallets"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>Wallets</a>
+    <div class="nav-section">Trust &amp; Safety</div>
+    <a href="safety.html" class="nav-item" data-p="safety"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Safety &amp; Moderation</a>
+  </nav>
+  <div class="sidebar-footer"><div class="live-dot"></div><span class="live-label">Live</span><span class="live-project" style="margin-left:auto">miyraa-59c25</span></div>
+</aside><header class="topbar" id="topbar">
+  <div class="topbar-left">
+    <button class="menu-toggle" onclick="toggleSidebar()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+    <div class="topbar-search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="text" placeholder="Search metrics…"/></div>
+  </div>
+  <div class="topbar-right">
+    <div id="rtPills" style="display:flex;align-items:center;gap:6px"></div>
+    
+    <button class="topbar-icon-btn" title="Safety Alerts" onclick="window.location='safety.html'" style="position:relative">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      <span id="alertsBadge" style="display:none;position:absolute;top:4px;right:4px;width:16px;height:16px;border-radius:50%;background:var(--rose);color:#fff;font-size:9px;font-weight:700;align-items:center;justify-content:center;"></span>
+    </button>
+    <button class="topbar-icon-btn" id="refreshBtn" title="Refresh data"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></button>
+    <div class="admin-chip"><div class="admin-avatar" id="adminInitial">A</div><div><div class="admin-name-text" id="adminEmail">Admin</div><div class="admin-role-text">Super Admin</div></div></div>
+    <button onclick="signOut()" style="background:none;border:1px solid var(--border);border-radius:8px;padding:6px 12px;font-size:12px;cursor:pointer;color:var(--text2);font-family:inherit;">Sign out</button>
+  </div>
+</header>
+<main class="main-content fade-in" id="mainContent">
+  <div class="page-header">
+    <h1 class="page-title">Business Intelligence</h1>
+    <p class="page-sub">Real-time analytics · Firestore miyraa-59c25</p>
+    <div class="page-meta"><span class="tag tag-green">● Live</span><span class="tag tag-blue" id="lastUpdated">Loading…</span></div>
+  </div>
+  <div class="kpi-grid" id="kpiGrid"><div class="kpi-card" style="--kpi-color:var(--primary)"><div class="skel" style="height:32px;border-radius:8px;margin-bottom:8px"></div><div class="skel" style="height:14px;width:60%;border-radius:6px"></div></div><div class="kpi-card" style="--kpi-color:var(--teal)"><div class="skel" style="height:32px;border-radius:8px;margin-bottom:8px"></div><div class="skel" style="height:14px;width:60%;border-radius:6px"></div></div><div class="kpi-card" style="--kpi-color:var(--green)"><div class="skel" style="height:32px;border-radius:8px;margin-bottom:8px"></div><div class="skel" style="height:14px;width:60%;border-radius:6px"></div></div><div class="kpi-card" style="--kpi-color:var(--amber)"><div class="skel" style="height:32px;border-radius:8px;margin-bottom:8px"></div><div class="skel" style="height:14px;width:60%;border-radius:6px"></div></div><div class="kpi-card" style="--kpi-color:var(--rose)"><div class="skel" style="height:32px;border-radius:8px;margin-bottom:8px"></div><div class="skel" style="height:14px;width:60%;border-radius:6px"></div></div><div class="kpi-card" style="--kpi-color:var(--blue)"><div class="skel" style="height:32px;border-radius:8px;margin-bottom:8px"></div><div class="skel" style="height:14px;width:60%;border-radius:6px"></div></div><div class="kpi-card" style="--kpi-color:var(--primary)"><div class="skel" style="height:32px;border-radius:8px;margin-bottom:8px"></div><div class="skel" style="height:14px;width:60%;border-radius:6px"></div></div><div class="kpi-card" style="--kpi-color:var(--teal)"><div class="skel" style="height:32px;border-radius:8px;margin-bottom:8px"></div><div class="skel" style="height:14px;width:60%;border-radius:6px"></div></div></div>
+
+  <div class="chart-grid col-2">
+    <div class="chart-card">
+      <div class="chart-head">
+        <div><div class="chart-title">Revenue Timeline</div><div class="chart-sub">Wallet + ad inflows · 12 months</div></div>
+        <div class="chart-actions">
+          <button class="ca-btn active" onclick="setRevRange(12,this)">12M</button>
+          <button class="ca-btn" onclick="setRevRange(6,this)">6M</button>
+          <button class="ca-btn" onclick="setRevRange(3,this)">3M</button>
+          <button class="ca-btn" onclick="exportData('revenue','csv')" style="color:var(--green)">↓ CSV</button>
+        </div>
+      </div>
+      <div class="chart-wrap chart-wrap-lg"><canvas id="revChart"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-head"><div><div class="chart-title">User Growth</div><div class="chart-sub">New registrations per month</div></div></div>
+      <div class="chart-wrap chart-wrap-lg"><canvas id="growthChart"></canvas></div>
+    </div>
+  </div>
+
+  <div class="chart-grid" style="grid-template-columns:1fr 1.4fr 1fr">
+    <div class="chart-card"><div class="chart-head"><div><div class="chart-title">Account Types</div></div></div><div class="chart-wrap"><canvas id="acctChart"></canvas></div></div>
+    <div class="chart-card"><div class="chart-head"><div><div class="chart-title">Posts per Month</div></div></div><div class="chart-wrap"><canvas id="postsChart"></canvas></div></div>
+    <div class="chart-card"><div class="chart-head"><div><div class="chart-title">Ad Spend</div></div></div><div class="chart-wrap"><canvas id="adChart"></canvas></div></div>
+  </div>
+
+  <div class="chart-grid col-2">
+    <div class="table-card">
+      <div class="table-head">
+        <div class="table-head-title">🏆 Top Creators by Followers</div>
+        <div style="display:flex;gap:8px;align-items:center"><button onclick="exportData('users','csv')" style="font-size:11px;color:var(--green);background:var(--green-lt);border:none;border-radius:6px;padding:4px 10px;cursor:pointer;font-family:inherit;font-weight:600">↓ CSV</button> <button onclick="exportData('users','excel')" style="font-size:11px;color:var(--primary);background:var(--primary-lt);border:none;border-radius:6px;padding:4px 10px;cursor:pointer;font-family:inherit;font-weight:600">↓ Excel</button><a href="users.html" class="table-link">All →</a></div>
+      </div>
+      <table><thead><tr><th>#</th><th>Username</th><th>Type</th><th>Followers</th></tr></thead>
+      <tbody id="creatorsBody"><tr><td colspan="4" style="text-align:center;padding:24px;color:var(--text3)">Loading…</td></tr></tbody></table>
+    </div>
+    <div class="table-card">
+      <div class="table-head">
+        <div class="table-head-title">🌍 Top Countries</div>
+        <div style="display:flex;gap:8px;align-items:center"><button onclick="exportData('regions','csv')" style="font-size:11px;color:var(--green);background:var(--green-lt);border:none;border-radius:6px;padding:4px 10px;cursor:pointer;font-family:inherit;font-weight:600">↓ CSV</button> <button onclick="exportData('regions','excel')" style="font-size:11px;color:var(--primary);background:var(--primary-lt);border:none;border-radius:6px;padding:4px 10px;cursor:pointer;font-family:inherit;font-weight:600">↓ Excel</button><a href="regions.html" class="table-link">Map →</a></div>
+      </div>
+      <table><thead><tr><th>#</th><th>Country</th><th>Users</th></tr></thead>
+      <tbody id="countriesBody"><tr><td colspan="3" style="text-align:center;padding:24px;color:var(--text3)">Loading…</td></tr></tbody></table>
+    </div>
+  </div>
+
+  <div class="table-card">
+    <div class="table-head">
+      <div class="table-head-title">📢 Ad Campaigns</div>
+      <div style="display:flex;gap:8px;align-items:center"><button onclick="exportData('campaigns','csv')" style="font-size:11px;color:var(--green);background:var(--green-lt);border:none;border-radius:6px;padding:4px 10px;cursor:pointer;font-family:inherit;font-weight:600">↓ CSV</button> <button onclick="exportData('campaigns','excel')" style="font-size:11px;color:var(--primary);background:var(--primary-lt);border:none;border-radius:6px;padding:4px 10px;cursor:pointer;font-family:inherit;font-weight:600">↓ Excel</button><a href="ads.html" class="table-link">All →</a></div>
+    </div>
+    <table><thead><tr><th>#</th><th>Campaign</th><th>Status</th><th>Budget</th><th>Spent</th><th>Utilisation</th></tr></thead>
+    <tbody id="campsBody"><tr><td colspan="6" style="text-align:center;padding:24px;color:var(--text3)">Loading…</td></tr></tbody></table>
+  </div>
+</main>
+<script src="firebase-config.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script src="js/app.js"></script>
+<script>
+let revRaw=[], charts={}, revRange=12;
+
+function buildRevChart(r) {
+  destroyChart(charts,'rev');
+  const data = r===12 ? revRaw : revRaw.slice(-r);
+  const ctx  = document.getElementById('revChart').getContext('2d');
+  charts['rev'] = new Chart(ctx, {type:'line',data:{labels:data.map(d=>d.month),datasets:[{data:data.map(d=>d.revenue),borderColor:'#7C3AED',backgroundColor:makeGradient(ctx,'#7C3AED',280),borderWidth:2.5,fill:true,tension:0.4,pointRadius:3,pointBackgroundColor:'#7C3AED'}]},options:{...cdBase(),scales:{x:{grid:{color:'rgba(28,25,23,.05)'}},y:{grid:{color:'rgba(28,25,23,.05)'},ticks:{callback:v=>fmtC(v)}}}}});
+}
+function setRevRange(r,btn) {
+  revRange=r; document.querySelectorAll('.ca-btn').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); buildRevChart(r);
+}
+
+async function loadAll() {
+  const btn = document.getElementById('refreshBtn');
+  if (btn) btn.classList.add('spinning');
+  try {
+    const data = await apiFetch('/dashboard/overview');
+    const k    = data.kpis;
+
+    document.getElementById('kpiGrid').innerHTML = [
+      {label:'Total Users',    value:fmt(k.total_users),       icon:'👥', color:'var(--primary)', bg:'var(--primary-lt)', sub:`DAU: ${fmt(k.dau)} · MAU: ${fmt(k.mau)}`,            trend:`${k.dau_mau_ratio}% ratio`, up:true},
+      {label:'Total Posts',    value:fmt(k.total_posts),       icon:'📸', color:'var(--teal)',    bg:'var(--teal-lt)',    sub:`Reels: ${fmt(k.total_reels)}`},
+      {label:'Total Revenue',  value:fmtC(k.total_revenue),   icon:'💰', color:'var(--green)',   bg:'var(--green-lt)',   sub:`Growth: ${k.revenue_growth>=0?'↑':'↓'}${Math.abs(k.revenue_growth||0)}%`, trend:`${k.revenue_growth>=0?'+':''}${k.revenue_growth||0}%`, up:k.revenue_growth>=0},
+      {label:'Ad Impressions', value:fmt(k.ad_impressions),   icon:'📢', color:'var(--amber)',   bg:'var(--amber-lt)',   sub:`CTR: ${k.ad_ctr}% · ${fmt(k.active_campaigns)} active`},
+      {label:'Total Likes',    value:fmt(k.total_likes),      icon:'❤️', color:'var(--rose)',    bg:'var(--rose-lt)',    sub:`Comments: ${fmt(k.total_comments)}`},
+      {label:'Network Follows',value:fmt(k.total_follows),    icon:'🔗', color:'var(--blue)',    bg:'var(--blue-lt)',    sub:'Platform-wide follows'},
+      {label:'Verified Accts', value:fmt(k.verified_accounts),icon:'✅', color:'var(--teal)',    bg:'var(--teal-lt)',    sub:'All account types'},
+      {label:'Wallet Balance', value:fmtC(k.wallet_balance),  icon:'💳', color:'var(--orange)',  bg:'var(--orange-lt)',  sub:'Platform-wide wallets'},
+    ].map(buildKpiCard).join('');
+
+    revRaw = data.charts.revenue_timeline; buildRevChart(revRange);
+
+    destroyChart(charts,'gr');
+    const gd = data.charts.user_growth;
+    charts['gr'] = new Chart(document.getElementById('growthChart'),{type:'bar',data:{labels:gd.map(d=>d.month),datasets:[{label:'New',data:gd.map(d=>d.new_users),backgroundColor:'#7C3AED22',borderColor:'#7C3AED',borderWidth:1.5,borderRadius:4,borderSkipped:false},{label:'Total',data:gd.map(d=>d.cumulative),type:'line',borderColor:'#0D9488',borderWidth:2,pointRadius:2,fill:false,tension:0.4,yAxisID:'y1'}]},options:{...cdBase(),plugins:{legend:{display:true,position:'top',labels:{boxWidth:10,font:{size:11}}}},scales:{x:{grid:{color:'rgba(28,25,23,.05)'}},y:{grid:{color:'rgba(28,25,23,.05)'}},y1:{position:'right',grid:{display:false},ticks:{callback:v=>fmt(v)}}}}});
+
+    destroyChart(charts,'at');
+    const atL=data.charts.account_types.labels, atC=data.charts.account_types.counts;
+    charts['at']=new Chart(document.getElementById('acctChart'),{type:'doughnut',data:{labels:atL,datasets:[{data:atC,backgroundColor:atL.map(l=>(ACCT_COLORS[l]||PALETTE[0])+'CC'),borderColor:atL.map(l=>ACCT_COLORS[l]||PALETTE[0]),borderWidth:2,hoverOffset:8}]},options:{...cdBase(),cutout:'62%',plugins:{legend:{display:true,position:'bottom',labels:{boxWidth:10,padding:8,font:{size:10}}}}}});
+
+    destroyChart(charts,'pt');
+    const pd=data.charts.posts_trend;
+    charts['pt']=new Chart(document.getElementById('postsChart'),{type:'bar',data:{labels:pd.map(d=>d.month),datasets:[{data:pd.map(d=>d.posts),backgroundColor:'#0D948822',borderColor:'#0D9488',borderWidth:1.5,borderRadius:4,borderSkipped:false}]},options:{...cdBase(),scales:{x:{grid:{color:'rgba(28,25,23,.05)'}},y:{grid:{color:'rgba(28,25,23,.05)'}}}}});
+
+    destroyChart(charts,'ad');
+    const actx=document.getElementById('adChart').getContext('2d');
+    charts['ad']=new Chart(actx,{type:'line',data:{labels:data.charts.ad_timeline.labels,datasets:[{data:data.charts.ad_timeline.values,borderColor:'#D97706',backgroundColor:makeGradient(actx,'#D97706',220),borderWidth:2,fill:true,tension:0.4,pointRadius:2}]},options:{...cdBase(),scales:{x:{grid:{color:'rgba(28,25,23,.05)'}},y:{grid:{color:'rgba(28,25,23,.05)'},ticks:{callback:v=>fmtC(v)}}}}});
+
+    const tc=data.tables.top_creators;
+    document.getElementById('creatorsBody').innerHTML = !tc?.length
+      ? '<tr><td colspan="4" style="text-align:center;padding:24px;color:var(--text3)">No users in Firestore yet</td></tr>'
+      : tc.map((c,i)=>`<tr><td>${rankNum(i)}</td><td><b>@${c.username||'—'}</b>${verBadge(c.isVerified)}</td><td>${pill(c.accountType)}</td><td style="font-family:'Outfit',sans-serif;font-weight:700;color:var(--primary)">${fmt(c.followersCount)}</td></tr>`).join('');
+
+    const co=data.tables.top_countries;
+    document.getElementById('countriesBody').innerHTML = !co?.length
+      ? '<tr><td colspan="3" style="text-align:center;padding:24px;color:var(--text3)">No country data — add a country field to user docs</td></tr>'
+      : co.map(([country,count],i)=>`<tr><td>${rankNum(i)}</td><td style="font-weight:500">🌐 ${country}</td><td style="font-family:'Outfit',sans-serif;font-weight:700;color:var(--teal)">${fmt(count)}</td></tr>`).join('');
+
+    const camps=data.tables.top_campaigns;
+    document.getElementById('campsBody').innerHTML = !camps?.length
+      ? '<tr><td colspan="6" style="text-align:center;padding:24px;color:var(--text3)">No campaigns in Firestore yet</td></tr>'
+      : camps.map((c,i)=>{const u=c.totalBudget>0?Math.round(c.spent/c.totalBudget*100):0;return`<tr><td>${rankNum(i)}</td><td style="font-weight:500">${c.title}</td><td>${pill(c.status)}</td><td>${fmtC(c.totalBudget)}</td><td style="color:var(--green);font-weight:600">${fmtC(c.spent)}</td><td><div style="display:flex;align-items:center;gap:6px">${progBar(u,'#059669')}<span style="font-size:11px">${u}%</span></div></td></tr>`;}).join('');
+
+    document.getElementById('lastUpdated').textContent = 'Updated '+new Date().toLocaleTimeString();
+  } catch(e) {
+    console.error('Dashboard error:', e);
+    document.getElementById('lastUpdated').textContent = '⚠️ '+e.message;
+  }
+  document.getElementById('refreshBtn')?.classList.remove('spinning');
+}
+
+loadAll();
+</script>
+</body></html>

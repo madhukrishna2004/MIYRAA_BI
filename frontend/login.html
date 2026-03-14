@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Miyraa BI — Sign In</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root{
+      --bg:#F7F4EF; --surface:#FFFFFF; --border:#E8E4DC;
+      --text:#1C1917; --text2:#78716C; --text3:#A8A29E;
+      --primary:#7C3AED; --primary-light:#EDE9FE; --primary-dark:#5B21B6;
+      --green:#059669; --red:#DC2626; --amber:#D97706;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    body{font-family:'Inter',sans-serif;background:var(--bg);min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+    /* warm background blobs */
+    body::before{content:'';position:fixed;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(124,58,237,.08),transparent 70%);top:-100px;right:-100px;pointer-events:none;}
+    body::after{content:'';position:fixed;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(249,115,22,.07),transparent 70%);bottom:-80px;left:-80px;pointer-events:none;}
+    .login-wrap{width:420px;position:relative;z-index:1;}
+    .login-brand{text-align:center;margin-bottom:32px;}
+    .brand-logo{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,#7C3AED,#C084FC);box-shadow:0 8px 24px rgba(124,58,237,.3);margin-bottom:12px;}
+    .brand-name{font-family:'Outfit',sans-serif;font-size:26px;font-weight:800;color:var(--text);letter-spacing:-.5px;}
+    .brand-name span{color:var(--primary);}
+    .brand-sub{font-size:13px;color:var(--text3);margin-top:4px;}
+    .card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:36px;box-shadow:0 4px 24px rgba(0,0,0,.07);}
+    .card-title{font-family:'Outfit',sans-serif;font-size:20px;font-weight:700;color:var(--text);margin-bottom:4px;}
+    .card-sub{font-size:13px;color:var(--text3);margin-bottom:28px;}
+    .field{margin-bottom:18px;}
+    label{display:block;font-size:13px;font-weight:500;color:var(--text2);margin-bottom:6px;}
+    input[type=email],input[type=password]{
+      width:100%;padding:11px 14px;border:1.5px solid var(--border);
+      border-radius:10px;font-family:'Inter',sans-serif;font-size:14px;
+      color:var(--text);background:#FAFAF8;outline:none;transition:border-color .15s,box-shadow .15s;
+    }
+    input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(124,58,237,.1);}
+    .btn-primary{
+      width:100%;padding:12px;border:none;border-radius:10px;cursor:pointer;
+      font-family:'Outfit',sans-serif;font-size:15px;font-weight:600;
+      background:linear-gradient(135deg,#7C3AED,#9333EA);color:#fff;
+      box-shadow:0 4px 14px rgba(124,58,237,.35);
+      transition:transform .15s,box-shadow .15s;margin-top:4px;
+    }
+    .btn-primary:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(124,58,237,.4);}
+    .btn-primary:active{transform:translateY(0);}
+    .btn-primary:disabled{opacity:.6;cursor:not-allowed;transform:none;}
+    .error-msg{background:#FEF2F2;border:1px solid #FCA5A5;border-radius:8px;padding:10px 14px;font-size:13px;color:var(--red);margin-top:14px;display:none;}
+    .error-msg.show{display:block;}
+    .divider{display:flex;align-items:center;gap:10px;margin:20px 0;color:var(--text3);font-size:12px;}
+    .divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--border);}
+    .info-note{background:var(--primary-light);border:1px solid rgba(124,58,237,.2);border-radius:8px;padding:10px 14px;font-size:12px;color:var(--primary-dark);margin-top:16px;text-align:center;}
+    .spinner{display:inline-block;width:16px;height:16px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .6s linear infinite;vertical-align:middle;margin-right:8px;}
+    @keyframes spin{to{transform:rotate(360deg);}}
+  </style>
+</head>
+<body>
+<div class="login-wrap">
+  <div class="login-brand">
+    <div class="brand-logo">
+      <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+        <path d="M14 2L26 8V20L14 26L2 20V8L14 2Z" fill="rgba(255,255,255,.9)"/>
+        <path d="M9 14L12.5 17.5L19 11" stroke="#7C3AED" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div class="brand-name">miyraa<span>BI</span></div>
+    <div class="brand-sub">Business Intelligence Dashboard</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Admin Sign In</div>
+    <div class="card-sub">Enter your admin credentials to access the dashboard</div>
+
+    <div class="field">
+      <label>Email address</label>
+      <input type="email" id="emailInput" placeholder="admin@miyraa.com" autocomplete="email"/>
+    </div>
+    <div class="field">
+      <label>Password</label>
+      <input type="password" id="passwordInput" placeholder="••••••••" autocomplete="current-password"/>
+    </div>
+
+    <button class="btn-primary" id="loginBtn" onclick="handleLogin()">Sign In to Dashboard</button>
+
+    <div class="error-msg" id="errorMsg"></div>
+
+    <div class="info-note">
+      🔐 Requires admin role · Project: <strong>miyraa-59c25</strong>
+    </div>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script>
+  firebase.initializeApp(FIREBASE_CONFIG);
+  const auth = firebase.auth();
+
+  // if already logged in with admin token, skip login
+  const existing = localStorage.getItem('miyraa_admin_token');
+  if (existing) { window.location.href = 'dashboard.html'; }
+
+  async function handleLogin() {
+    const email    = document.getElementById('emailInput').value.trim();
+    const password = document.getElementById('passwordInput').value;
+    const btn      = document.getElementById('loginBtn');
+    const errEl    = document.getElementById('errorMsg');
+
+    errEl.classList.remove('show');
+    if (!email || !password) {
+      errEl.textContent = 'Please enter email and password.';
+      errEl.classList.add('show'); return;
+    }
+
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span>Signing in…';
+
+    try {
+      const cred = await auth.signInWithEmailAndPassword(email, password);
+      const token = await cred.user.getIdToken(true);
+      const decoded = JSON.parse(atob(token.split('.')[1]));
+
+      if (!decoded.admin && decoded.role !== 'admin') {
+        await auth.signOut();
+        throw new Error('This account does not have admin privileges. Run admin_setup.py first.');
+      }
+
+      localStorage.setItem('miyraa_admin_token', token);
+      localStorage.setItem('miyraa_admin_email', email);
+      localStorage.setItem('miyraa_token_exp', Date.now() + 55 * 60 * 1000);
+      window.location.href = 'dashboard.html';
+    } catch (err) {
+      errEl.textContent = err.message || 'Sign in failed.';
+      errEl.classList.add('show');
+      btn.disabled = false;
+      btn.innerHTML = 'Sign In to Dashboard';
+    }
+  }
+
+  document.getElementById('passwordInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') handleLogin();
+  });
+</script>
+</body>
+</html>
