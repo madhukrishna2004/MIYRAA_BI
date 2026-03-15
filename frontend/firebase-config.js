@@ -14,4 +14,4 @@ const FIREBASE_CONFIG = {
 
 // ⚠️  API_BASE must be the bare server URL — do NOT include /api
 // The JS will append /api/... automatically.
-const API_BASE = 'http://localhost:5000';
+const API_BASE = 'https://miyraa-bi.onrender.com'; 
